@@ -727,5 +727,31 @@ function fallbackCopy(text){
   document.body.removeChild(ta);
 }
 </script>
+
+<style>
+.speed-btns{display:flex;gap:6px;align-items:center;margin:6px 0 2px;flex-wrap:wrap}
+.speed-btns .sp-label{font-size:12px;opacity:.75}
+.speed-btns button{border:1px solid #2f5d50;background:transparent;color:#2f5d50;border-radius:999px;padding:2px 10px;font-size:12px;cursor:pointer}
+.speed-btns button.active{background:#2f5d50;color:#fff}
+</style>
+<script>
+document.querySelectorAll('audio').forEach(function(a){
+  var wrap=document.createElement('div'); wrap.className='speed-btns';
+  var label=document.createElement('span'); label.className='sp-label'; label.textContent='再生速度';
+  wrap.appendChild(label);
+  [1,1.25,1.5,2].forEach(function(r){
+    var b=document.createElement('button'); b.type='button';
+    b.textContent=(r===1?'通常':r+'倍速');
+    if(r===1)b.classList.add('active');
+    b.addEventListener('click',function(){
+      a.playbackRate=r;
+      wrap.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+    });
+    wrap.appendChild(b);
+  });
+  a.insertAdjacentElement('afterend',wrap);
+});
+</script>
 </body>
 </html>
