@@ -227,6 +227,26 @@
   .copy-btn:active{opacity:.75;}
   .copy-done{font-size:14px;color:var(--green);font-weight:700;margin-left:10px;}
 
+  /* キャラクター */
+  .intro-flex{display:flex;gap:20px;align-items:center;margin-top:16px;}
+  .intro-flex .intro-text{flex:1;min-width:0;}
+  .intro-flex h2{margin:0 0 12px;font-size:21px;color:var(--green);line-height:1.55;}
+  .intro-flex p{margin:0;}
+  .intro-char{height:152px;width:auto;border-radius:12px;flex-shrink:0;}
+  .section-head{display:flex;align-items:center;gap:20px;}
+  .section-head .head-text{flex:1;min-width:0;}
+  .section-head .head-char{height:128px;width:auto;border-radius:12px;flex-shrink:0;}
+  .hint-char{display:flex;gap:14px;align-items:center;}
+  .hint-char img{height:104px;width:auto;border-radius:10px;flex-shrink:0;}
+  .hint-char .label{font-weight:700;color:var(--green);font-size:13.5px;display:block;letter-spacing:.05em;}
+  .char-float{float:right;height:118px;width:auto;border-radius:12px;margin:2px 0 8px 16px;}
+  .stuck-item::after{content:"";display:block;clear:both;}
+  .cheer-box{text-align:center;margin:4px 0 8px;}
+  .cheer-box img{height:148px;width:auto;border-radius:12px;}
+  .cheer-box p{margin:10px 0 0;font-weight:700;color:var(--green);font-size:16px;}
+  .end-char{text-align:center;margin-top:40px;}
+  .end-char img{height:140px;width:auto;border-radius:12px;}
+
   footer{
     text-align:center;
     color:var(--muted);
@@ -243,6 +263,14 @@
     .section-head{padding:18px;}
     .section-head h2{font-size:20px;}
     .card h3{font-size:17.5px;}
+    .intro-flex{gap:14px;}
+    .intro-char{height:108px;}
+    .section-head{gap:14px;}
+    .section-head .head-char{height:100px;}
+    .hint-char img{height:86px;}
+    .char-float{float:none;display:block;margin:0 auto 12px;}
+    .cheer-box img{height:128px;}
+    .end-char img{height:120px;}
   }
 </style>
 </head>
@@ -284,13 +312,21 @@
       <span class="audio-label">音声で聞く｜はじめに</span>
       <audio controls preload="none" src="audio/00_intro.mp3"></audio>
     </div>
-    <h2>はじめに｜立派なことを書く必要はありません！</h2>
-    <p>このシートはあなたの能力や人生を評価するものではなく、ChatGPTにあなたという人を知ってもらうためのものです。文章をきれいにまとめる必要はありません。経験、知識、感じたことを思いつくまま書き出しましょう。記入例は説明用の架空の事例です。</p>
+    <div class="intro-flex">
+      <div class="intro-text">
+        <h2>はじめに｜立派なことを書く必要はありません！</h2>
+        <p>このシートはあなたの能力や人生を評価するものではなく、ChatGPTにあなたという人を知ってもらうためのものです。文章をきれいにまとめる必要はありません。経験、知識、感じたことを思いつくまま書き出しましょう。記入例は説明用の架空の事例です。</p>
+      </div>
+      <img class="intro-char" src="char/human_guide.png" alt="ガイド役のキャラクター">
+    </div>
   </section>
 
   <div class="section-head biz" id="business">
-    <h2>BUSINESS TYPE｜ビジネス・専門性編</h2>
-    <p>経験・知識・専門性を、誰かの役に立つ価値に変えるためのシートです。</p>
+    <div class="head-text">
+      <h2>BUSINESS TYPE｜ビジネス・専門性編</h2>
+      <p>経験・知識・専門性を、誰かの役に立つ価値に変えるためのシートです。</p>
+    </div>
+    <img class="head-char" src="char/human_point.png" alt="指さして案内するキャラクター">
   </div>
 
   <article class="card">
@@ -362,7 +398,10 @@
         <li><span class="who">C：</span>友人の片付けを手伝い、家で過ごすのが楽しくなったと喜ばれた。</li>
       </ul>
     </div>
-    <p class="hint"><span class="label">思い出すためのヒント</span>1日20件×年200日×5年＝延べ約2万件の接客。月10件×36か月＝延べ360件の相談。数字は実際の頻度で計算し、概算・延べを明記しましょう。</p>
+    <div class="hint hint-char">
+      <img src="char/human_thinking.png" alt="考え中のキャラクター">
+      <div><span class="label">思い出すためのヒント</span>1日20件×年200日×5年＝延べ約2万件の接客。月10件×36か月＝延べ360件の相談。数字は実際の頻度で計算し、概算・延べを明記しましょう。</div>
+    </div>
   </article>
 
   <article class="card">
@@ -474,8 +513,11 @@
   </article>
 
   <div class="section-head life" id="life">
-    <h2>LIFE TYPE｜人生・経験・想い編</h2>
-    <p>歩んできた人生や大切な想いを、一冊の作品に変えるためのシートです。</p>
+    <div class="head-text">
+      <h2>LIFE TYPE｜人生・経験・想い編</h2>
+      <p>歩んできた人生や大切な想いを、一冊の作品に変えるためのシートです。</p>
+    </div>
+    <img class="head-char" src="char/human_reading.png" alt="本を読むキャラクター">
   </div>
 
   <article class="card life-card">
@@ -529,7 +571,10 @@
         <li><span class="who">C：</span>子どもが独立し、自分のために時間を使ってもいいと思えた。</li>
       </ul>
     </div>
-    <p class="hint"><span class="label">思い出すためのヒント</span>考え方が変わった出来事、忘れられない一言は？</p>
+    <div class="hint hint-char">
+      <img src="char/human_thinking.png" alt="考え中のキャラクター">
+      <div><span class="label">思い出すためのヒント</span>考え方が変わった出来事、忘れられない一言は？</div>
+    </div>
   </article>
 
   <article class="card life-card">
@@ -659,8 +704,11 @@
   </article>
 
   <div class="section-head stuck" id="stuck">
-    <h2>どうしても手が止まってしまう方へ</h2>
-    <p>書けないのは、あなたのせいではありません。進め方を変えてみましょう。</p>
+    <div class="head-text">
+      <h2>どうしても手が止まってしまう方へ</h2>
+      <p>書けないのは、あなたのせいではありません。進め方を変えてみましょう。</p>
+    </div>
+    <img class="head-char" src="char/human_surprised.png" alt="驚いた表情のキャラクター">
   </div>
 
   <div class="audio-box">
@@ -669,6 +717,7 @@
   </div>
 
   <article class="stuck-item">
+    <img class="char-float" src="char/human_writing.png" alt="ノートに書き込むキャラクター">
     <h3><span class="snum">01</span>文章にしなくても大丈夫！</h3>
     <p>営業10年、転職2回、人前で話すのが苦手だった、人の相談に乗るのが好き。こんな箇条書きでも十分です。</p>
   </article>
@@ -696,6 +745,15 @@
     <h3><span class="snum">05</span>仲間の力を借りよう！</h3>
     <p>仲間と作業会を開いたり、お互いにインタビューし合ったりしてみましょう。自分では当たり前だと思っている経験に、仲間が価値を見つけてくれることもあります。</p>
   </article>
+
+  <div class="cheer-box">
+    <img src="char/human_cheer.png" alt="親指を立てて応援するキャラクター">
+    <p>大丈夫。書ける項目から、少しずつ進めていきましょう！</p>
+  </div>
+
+  <div class="end-char">
+    <img src="char/human_smile.png" alt="笑顔のキャラクター">
+  </div>
 
   <footer>
     <p>著者パーソナルシート｜記入サポートガイド<br>AI電子書籍作成プログラム</p>
