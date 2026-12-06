@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>著者パーソナルシート｜記入サポートガイド</title>
+<style>
+  :root{
+    --green:#1d4a38;
+    --green-dark:#123527;
+    --green-light:#e7efe9;
+    --cream:#faf6ec;
+    --card:#fffdf7;
+    --ink:#2f2b24;
+    --muted:#6b6558;
+    --gold:#b8862f;
+    --line:#e3dcc9;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,sans-serif;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px 64px;}
+
+  /* ヘッダー */
+  header.hero{
+    background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);
+    color:#f7f2e4;
+    padding:52px 18px 44px;
+    text-align:center;
+  }
+  header.hero .program{
+    display:inline-block;
+    font-size:13px;
+    letter-spacing:.14em;
+    border:1px solid rgba(247,242,228,.55);
+    border-radius:999px;
+    padding:4px 16px;
+    margin-bottom:20px;
+  }
+  header.hero h1{
+    margin:0 0 12px;
+    font-size:30px;
+    line-height:1.45;
+    font-weight:700;
+  }
+  header.hero .subtitle{
+    margin:0;
+    font-size:16px;
+    color:#e8dfc8;
+  }
+  header.hero .audio-note{
+    margin:26px auto 0;
+    max-width:560px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(247,242,228,.35);
+    border-radius:12px;
+    padding:12px 18px;
+    font-size:15px;
+  }
+
+  /* 目次 */
+  nav.toc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+    margin:28px 0 8px;
+  }
+  nav.toc h2{margin:0 0 10px;font-size:18px;color:var(--green);}
+  nav.toc ul{margin:0;padding-left:1.2em;}
+  nav.toc li{margin:6px 0;}
+  nav.toc a{color:var(--green);text-decoration:none;border-bottom:1px dotted var(--green);}
+  nav.toc a:hover{text-decoration:underline;}
+  .type-guide{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:16px;
+  }
+  .type-guide .type-box{
+    border-radius:12px;
+    padding:16px 18px;
+    font-size:15px;
+    line-height:1.7;
+  }
+  .type-guide .type-box.biz{background:var(--green-light);border:1px solid #c9d8cd;}
+  .type-guide .type-box.life{background:#f6ecd9;border:1px solid #e6d3ab;}
+  .type-guide .type-box strong{display:block;font-size:16px;margin-bottom:4px;color:var(--green-dark);}
+  .type-guide .type-box a{color:var(--green);font-weight:700;}
+
+  /* セクション見出し */
+  .section-head{
+    margin:52px 0 20px;
+    padding:22px 24px;
+    border-radius:14px;
+    color:#f7f2e4;
+  }
+  .section-head.biz{background:var(--green);}
+  .section-head.life{background:#7a5c1e;background:linear-gradient(160deg,#8a6a24,#6d531a);}
+  .section-head.stuck{background:#43584c;}
+  .section-head h2{margin:0 0 6px;font-size:24px;line-height:1.5;}
+  .section-head p{margin:0;font-size:15px;color:#eee5cd;}
+  .intro-box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 26px;
+    margin-top:28px;
+  }
+  .intro-box h2{margin:0 0 12px;font-size:21px;color:var(--green);line-height:1.55;}
+  .intro-box p{margin:0;}
+
+  /* 音声プレイヤー */
+  .audio-box{
+    background:var(--green-light);
+    border:1px solid #c9d8cd;
+    border-radius:10px;
+    padding:10px 14px;
+    margin:0 0 16px;
+  }
+  .audio-box .audio-label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    color:var(--green);
+    letter-spacing:.06em;
+    margin-bottom:6px;
+  }
+  .audio-box audio{width:100%;height:40px;display:block;}
+  .intro-box .audio-box,.section-head + .audio-box{margin-top:4px;}
+
+  /* 質問カード */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 26px;
+    margin:0 0 22px;
+    box-shadow:0 1px 3px rgba(60,50,20,.05);
+  }
+  .card h3{
+    margin:0 0 14px;
+    font-size:19px;
+    line-height:1.6;
+    color:var(--green-dark);
+  }
+  .card h3 .qnum{
+    display:inline-block;
+    background:var(--green);
+    color:#fff;
+    border-radius:50%;
+    width:1.9em;height:1.9em;
+    line-height:1.9em;
+    text-align:center;
+    font-size:.82em;
+    margin-right:.45em;
+    vertical-align:.12em;
+  }
+  .card.life-card h3 .qnum{background:#8a6a24;}
+  .point{
+    background:#f3efe2;
+    border-left:4px solid var(--gold);
+    border-radius:0 8px 8px 0;
+    padding:10px 14px;
+    margin:0 0 16px;
+    font-size:15.5px;
+  }
+  .point .label{font-weight:700;color:#7a5c1e;font-size:13.5px;display:block;letter-spacing:.05em;}
+  .examples{margin:0 0 16px;}
+  .examples .label{font-weight:700;color:var(--green);font-size:13.5px;letter-spacing:.05em;display:block;margin-bottom:6px;}
+  .examples ul{margin:0;padding-left:1.1em;}
+  .examples li{margin:5px 0;font-size:15.5px;}
+  .examples li .who{font-weight:700;}
+  .hint{
+    background:var(--green-light);
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:15px;
+    margin:0;
+  }
+  .hint .label{font-weight:700;color:var(--green);font-size:13.5px;display:block;letter-spacing:.05em;}
+
+  /* 手が止まる方へ */
+  .stuck-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 26px;
+    margin:0 0 20px;
+  }
+  .stuck-item h3{margin:0 0 10px;font-size:18px;color:var(--green-dark);}
+  .stuck-item h3 .snum{color:var(--gold);font-weight:800;margin-right:.4em;}
+  .stuck-item p{margin:0;font-size:15.5px;}
+  .prompt-box{margin-top:14px;}
+  .prompt-box pre{
+    background:#22312a;
+    color:#eef3ec;
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:14px;
+    line-height:1.8;
+    white-space:pre-wrap;
+    word-break:break-word;
+    margin:0 0 10px;
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  }
+  .copy-btn{
+    display:inline-block;
+    background:var(--green);
+    color:#fff;
+    border:none;
+    border-radius:999px;
+    padding:10px 26px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .copy-btn:active{opacity:.75;}
+  .copy-done{font-size:14px;color:var(--green);font-weight:700;margin-left:10px;}
+
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:13.5px;
+    margin-top:56px;
+  }
+
+  @media (max-width:640px){
+    body{font-size:16px;}
+    header.hero{padding:40px 14px 34px;}
+    header.hero h1{font-size:24px;}
+    .type-guide{grid-template-columns:1fr;}
+    .card,.stuck-item,.intro-box{padding:20px 18px;}
+    .section-head{padding:18px;}
+    .section-head h2{font-size:20px;}
+    .card h3{font-size:17.5px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="program">AI電子書籍作成プログラム</span>
+  <h1>著者パーソナルシート<br>記入サポートガイド</h1>
+  <p class="subtitle">あなたの中に眠っている経験・知識・価値を見つけるためのヒント集</p>
+  <p class="audio-note">このガイドは、文章を見ながら<strong>音声で聞いて進める</strong>ことができます。各項目の先頭にある再生ボタンを押して、耳で聞きながらシートを書いてみてください。</p>
+</header>
+
+<div class="wrap">
+
+  <nav class="toc">
+    <h2>目次</h2>
+    <ul>
+      <li><a href="#intro">はじめに｜立派なことを書く必要はありません！</a></li>
+      <li><a href="#business">BUSINESS TYPE｜ビジネス・専門性編（質問①〜⑩）</a></li>
+      <li><a href="#life">LIFE TYPE｜人生・経験・想い編（質問①〜⑩）</a></li>
+      <li><a href="#stuck">どうしても手が止まってしまう方へ</a></li>
+    </ul>
+    <div class="type-guide">
+      <div class="type-box biz">
+        <strong>BUSINESS TYPE（ビジネス・専門性編）</strong>
+        経験・知識・専門性を、誰かの役に立つ価値に変えたい方はこちら。
+        <a href="#business">ビジネス編へ進む →</a>
+      </div>
+      <div class="type-box life">
+        <strong>LIFE TYPE（人生・経験・想い編）</strong>
+        歩んできた人生や大切な想いを、一冊の作品に変えたい方はこちら。
+        <a href="#life">ライフ編へ進む →</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="intro-box" id="intro">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜はじめに</span>
+      <audio controls preload="none" src="audio/00_intro.mp3"></audio>
+    </div>
+    <h2>はじめに｜立派なことを書く必要はありません！</h2>
+    <p>このシートはあなたの能力や人生を評価するものではなく、ChatGPTにあなたという人を知ってもらうためのものです。文章をきれいにまとめる必要はありません。経験、知識、感じたことを思いつくまま書き出しましょう。記入例は説明用の架空の事例です。</p>
+  </section>
+
+  <div class="section-head biz" id="business">
+    <h2>BUSINESS TYPE｜ビジネス・専門性編</h2>
+    <p>経験・知識・専門性を、誰かの役に立つ価値に変えるためのシートです。</p>
+  </div>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問①</span>
+      <audio controls preload="none" src="audio/b01.mp3"></audio>
+    </div>
+    <h3><span class="qnum">1</span>今、どんな仕事や活動をしていますか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>肩書きだけでなく、誰に何をしているか。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A｜コーチ・個人事業主：</span>コーチとして、やりたいことが分からない方の相談に乗っています。</li>
+        <li><span class="who">B｜会社員：</span>メーカー営業12年。法人提案、新人教育、チーム管理。</li>
+        <li><span class="who">C｜子育て中：</span>2人の子どもを育てながらパート。友人の片付けも手伝っています。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>普段誰と関わり、何を頼まれていますか？</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問②</span>
+      <audio controls preload="none" src="audio/b02.mp3"></audio>
+    </div>
+    <h3><span class="qnum">2</span>これまで、どんな仕事や活動を経験してきましたか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>今の仕事に関係しない経験も素材です。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>飲食店接客、人材紹介営業、新人教育、心理学の勉強、独立3年。</li>
+        <li><span class="who">B：</span>販売職からメーカー営業へ転職。資料作成やイベント運営も経験。</li>
+        <li><span class="who">C：</span>アパレル販売5年、結婚、出産、PTA、整理収納の資格取得。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>学生時代、20代、30代と時代ごとに振り返る。</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問③</span>
+      <audio controls preload="none" src="audio/b03.mp3"></audio>
+    </div>
+    <h3><span class="qnum">3</span>これまでに苦労したこと、失敗したこと、乗り越えてきたことは何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>当時の状況、気持ち、その後の変化を書きましょう。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>独立後、毎日SNSを投稿しても売上につながらず悩んだ。直接人と話す機会を増やすと紹介が生まれた。</li>
+        <li><span class="who">B：</span>営業成績が伸びず、後輩にも自分のやり方を押し付けた。相手の話を聴く大切さに気づいた。</li>
+        <li><span class="who">C：</span>家事も育児も完璧にやろうとして疲れた。少しずつ家族に頼るようになった。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>昔の悩み、繰り返した失敗、今も向き合っている課題は？</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問④</span>
+      <audio controls preload="none" src="audio/b04.mp3"></audio>
+    </div>
+    <h3><span class="qnum">4</span>これまでに得られた成果や、誰かに喜んでもらえた経験はありますか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>売上や受賞だけでなく、感謝されたこと、続けてきたことも実績です。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>個別セッション延べ100回以上。お客様からやりたいことが明確になったと言われた。</li>
+        <li><span class="who">B：</span>営業12年、新人教育、5名のチーム管理、お客様から担当者として指名。</li>
+        <li><span class="who">C：</span>友人の片付けを手伝い、家で過ごすのが楽しくなったと喜ばれた。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>1日20件×年200日×5年＝延べ約2万件の接客。月10件×36か月＝延べ360件の相談。数字は実際の頻度で計算し、概算・延べを明記しましょう。</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑤</span>
+      <audio controls preload="none" src="audio/b05.mp3"></audio>
+    </div>
+    <h3><span class="qnum">5</span>周りの人から、よく相談されることや質問されることは何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>よく聞かれることに強みが隠れているかもしれません。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>やりたいこと、自信、人間関係、行動への不安。</li>
+        <li><span class="who">B：</span>後輩から提案方法や資料作成について聞かれる。</li>
+        <li><span class="who">C：</span>習い事、片付け、時短料理、家事と仕事の両立。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>人間関係→傾聴力、パソコン→説明力、旅行計画→情報整理力。最近の相談を3つ思い出す。</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑥</span>
+      <audio controls preload="none" src="audio/b06.mp3"></audio>
+    </div>
+    <h3><span class="qnum">6</span>あなたが得意なことや、人に教えられることは何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>資格がなくても、自分なりの工夫や自然にできることを書きましょう。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>話を聴いて悩みを整理し、自分で答えを見つけられるよう質問する。</li>
+        <li><span class="who">B：</span>営業資料、課題整理、初心者への説明、スケジュール管理。</li>
+        <li><span class="who">C：</span>冷蔵庫の食材で料理、収納の工夫、子どもが片付けやすい環境づくり。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>長く続けていること、初心者に教えられる手順は？</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑦</span>
+      <audio controls preload="none" src="audio/b07.mp3"></audio>
+    </div>
+    <h3><span class="qnum">7</span>世の中の常識や、業界で一般的に言われていることに対して、違和感を持っていることはありますか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>普通はこう言われるけれど、自分は違うと思うこと。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>目標達成だけでなく、本当に望んでいる目標か考えることも大切。</li>
+        <li><span class="who">B：</span>営業は話す力より、相手の話を聴く力が重要だと思う。</li>
+        <li><span class="who">C：</span>家事は完璧でなくてもいい。きれいな家より快適な家が大切。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>集客はSNSだけ？ 資格を取れば仕事になる？ 自分の経験から考えてみる。</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑧</span>
+      <audio controls preload="none" src="audio/b08.mp3"></audio>
+    </div>
+    <h3><span class="qnum">8</span>今の知識や経験を持った状態で、昔の自分に会えるとしたら、何を教えてあげたいですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>もっと早く知っていたらよかったこと。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>資格を増やすばかりでなく、今できることを目の前の人に届けてほしい。</li>
+        <li><span class="who">B：</span>無理に良く見せなくていい。分からないことは素直に聞けばいい。</li>
+        <li><span class="who">C：</span>家事も育児も全部一人でやらなくていい。自分の時間も大切に。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>昔の自分が欲しかった言葉や知識は？</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑨</span>
+      <audio controls preload="none" src="audio/b09.mp3"></audio>
+    </div>
+    <h3><span class="qnum">9</span>あなたの本を、どんな人に届けたいですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>年齢や職業だけでなく、悩みを考えてみましょう。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>やりたいことが分からず、仕事や生き方にモヤモヤしている人。</li>
+        <li><span class="who">B：</span>営業に苦手意識がある人、初めて後輩を育成する人。</li>
+        <li><span class="who">C：</span>仕事と子育ての両立に悩み、自分の時間が持てない人。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>5年前の自分、相談に乗った人、今のお客様を思い浮かべる。</p>
+  </article>
+
+  <article class="card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑩</span>
+      <audio controls preload="none" src="audio/b10.mp3"></audio>
+    </div>
+    <h3><span class="qnum">10</span>一冊の本を通じて、何を伝えたいですか？ また、何を実現したいですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>読者へのメッセージと自分が実現したいこと。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>自分らしい生き方のヒントを届け、個別セッションや講座につなげたい。</li>
+        <li><span class="who">B：</span>営業の苦手意識を減らしたい。将来は営業教育の仕事もしたい。</li>
+        <li><span class="who">C：</span>片付けの負担を減らしたい。将来は整理収納の相談サービスを始めたい。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>今のサービスや、これから作りたいサービスも書いてみる。</p>
+  </article>
+
+  <div class="section-head life" id="life">
+    <h2>LIFE TYPE｜人生・経験・想い編</h2>
+    <p>歩んできた人生や大切な想いを、一冊の作品に変えるためのシートです。</p>
+  </div>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問①</span>
+      <audio controls preload="none" src="audio/l01.mp3"></audio>
+    </div>
+    <h3><span class="qnum">1</span>あなたは、どんな人ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>友人に自己紹介する感覚で。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A｜子育て中の女性：</span>地方出身。夫と子ども2人。人に気を遣う性格。料理と旅行が好き。</li>
+        <li><span class="who">B｜会社員：</span>40代男性、3人兄弟の長男、会社員。考えすぎる性格。キャンプと読書が趣味。</li>
+        <li><span class="who">C｜60代女性：</span>子育てが一段落し夫と二人暮らし。家庭菜園と旅行を楽しんでいる。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>出身地、家族、性格、好きなこと、休日の過ごし方。</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問②</span>
+      <audio controls preload="none" src="audio/l02.mp3"></audio>
+    </div>
+    <h3><span class="qnum">2</span>これまで、どんな人生を歩んできましたか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>年表のように振り返りましょう。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>幼少期は人見知り、吹奏楽部、就職、結婚、出産、パート開始。</li>
+        <li><span class="who">B：</span>大学卒業後に就職。30代で転職し、働き方を考えるようになった。</li>
+        <li><span class="who">C：</span>20代で結婚。子育てと仕事、50代で親の介護。今は自分の時間を楽しんでいる。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>印象に残っている出来事だけでも大丈夫。</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問③</span>
+      <audio controls preload="none" src="audio/l03.mp3"></audio>
+    </div>
+    <h3><span class="qnum">3</span>あなたの人生で、大きな転機となった出来事は何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>小さな気づきや誰かの言葉でも構いません。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>子どもに『お母さんは何が好きなの？』と聞かれ、自分を後回しにしていたと気づいた。</li>
+        <li><span class="who">B：</span>転職して、働き方にはいろいろな選択肢があると知った。</li>
+        <li><span class="who">C：</span>子どもが独立し、自分のために時間を使ってもいいと思えた。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>考え方が変わった出来事、忘れられない一言は？</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問④</span>
+      <audio controls preload="none" src="audio/l04.mp3"></audio>
+    </div>
+    <h3><span class="qnum">4</span>これまでに苦労したこと、悩んだこと、乗り越えてきたことは何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>まだ答えが出ていないことでも大丈夫。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>周りのお母さんと比較し、一人で抱え込むことが多かった。</li>
+        <li><span class="who">B：</span>職場の人間関係、自分の意見を言うこと、転職するか何年も迷った。</li>
+        <li><span class="who">C：</span>親の介護と仕事の両立。家族との意見の違いにも悩んだ。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>書きたくない経験は無理に書かなくて構いません。</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑤</span>
+      <audio controls preload="none" src="audio/l05.mp3"></audio>
+    </div>
+    <h3><span class="qnum">5</span>あなたの人生で、幸せだったことや誇りに思っていることは何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>自分が嬉しかった瞬間を思い出しましょう。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>子どもが初めて手紙を書いてくれたこと。家族と笑い合う時間。</li>
+        <li><span class="who">B：</span>初任給で両親に食事をごちそうした。苦手だった発表ができた。</li>
+        <li><span class="who">C：</span>子どもたちが自分の人生を歩んでいること。長年の友人との交流。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>何気ない日常や小さな達成も大切な素材です。</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑥</span>
+      <audio controls preload="none" src="audio/l06.mp3"></audio>
+    </div>
+    <h3><span class="qnum">6</span>あなたに影響を与えた人、言葉、場所、経験はありますか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>今の自分を形作ったものを思い出す。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>母の『人は人、自分は自分』という言葉。</li>
+        <li><span class="who">B：</span>部活動の先生、仕事を任せてくれた上司、初めての一人旅。</li>
+        <li><span class="who">C：</span>祖母との時間。季節の料理や物を大切にする暮らしを教わった。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>本、映画、音楽、旅先の出会いも含めて考える。</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑦</span>
+      <audio controls preload="none" src="audio/l07.mp3"></audio>
+    </div>
+    <h3><span class="qnum">7</span>あなたが人生で大切にしていることは何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>普段の行動や譲りたくないことから考える。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>家族も自分も、それぞれ自分らしく過ごすこと。</li>
+        <li><span class="who">B：</span>約束を守る、人に感謝する、自分で納得して決める。</li>
+        <li><span class="who">C：</span>昔は周りの目を気にしていた。今は自分が楽しいことを大切にしている。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>約束→誠実さ、一人の時間→自由、学び→好奇心・成長。</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑧</span>
+      <audio controls preload="none" src="audio/l08.mp3"></audio>
+    </div>
+    <h3><span class="qnum">8</span>これまでの人生を通じて、気づいたことや学んだことは何ですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>今だから分かることを書きましょう。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>完璧なお母さんになる必要はなかった。自分が笑顔でいることも大切。</li>
+        <li><span class="who">B：</span>人と比較してもきりがない。失敗してもやり直せる。</li>
+        <li><span class="who">C：</span>年齢を理由に諦めなくてもいい。新しい楽しみは見つけられる。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>昔の自分にどんな言葉をかけたいですか？</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑨</span>
+      <audio controls preload="none" src="audio/l09.mp3"></audio>
+    </div>
+    <h3><span class="qnum">9</span>あなたの本を、どんな人に届けたいですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>家族や友人など特定の誰かでも構いません。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>昔の自分と同じように、一人で頑張りすぎているお母さん。</li>
+        <li><span class="who">B：</span>人生にモヤモヤしている人、新しいことを始めたい同世代、自分の子ども。</li>
+        <li><span class="who">C：</span>子どもや孫に、自分がどんな人生を歩んだか知ってもらいたい。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>まだ読者が決まっていなくても大丈夫。</p>
+  </article>
+
+  <article class="card life-card">
+    <div class="audio-box">
+      <span class="audio-label">音声で聞く｜質問⑩</span>
+      <audio controls preload="none" src="audio/l10.mp3"></audio>
+    </div>
+    <h3><span class="qnum">10</span>一冊の本を通じて、何を伝えたいですか？ また、何を残したいですか？</h3>
+    <p class="point"><span class="label">書き方のポイント</span>自分の思い出を残すことも大切な目的です。</p>
+    <div class="examples">
+      <span class="label">記入例</span>
+      <ul>
+        <li><span class="who">A：</span>子育てに正解はないと伝えたい。悩んでいる人の気持ちが軽くなれば嬉しい。</li>
+        <li><span class="who">B：</span>人生を振り返り、大切にしてきたことを一冊にまとめたい。</li>
+        <li><span class="who">C：</span>家族との思い出、子どもや孫への想い、生きてきた証を残したい。</li>
+      </ul>
+    </div>
+    <p class="hint"><span class="label">思い出すためのヒント</span>誰かへのメッセージや未来に残したいことは？</p>
+  </article>
+
+  <div class="section-head stuck" id="stuck">
+    <h2>どうしても手が止まってしまう方へ</h2>
+    <p>書けないのは、あなたのせいではありません。進め方を変えてみましょう。</p>
+  </div>
+
+  <div class="audio-box">
+    <span class="audio-label">音声で聞く｜どうしても手が止まってしまう方へ</span>
+    <audio controls preload="none" src="audio/99_stuck.mp3"></audio>
+  </div>
+
+  <article class="stuck-item">
+    <h3><span class="snum">01</span>文章にしなくても大丈夫！</h3>
+    <p>営業10年、転職2回、人前で話すのが苦手だった、人の相談に乗るのが好き。こんな箇条書きでも十分です。</p>
+  </article>
+
+  <article class="stuck-item">
+    <h3><span class="snum">02</span>順番通りに答えなくても大丈夫！</h3>
+    <p>書きやすい質問から始めましょう。空欄があっても問題ありません。</p>
+  </article>
+
+  <article class="stuck-item">
+    <h3><span class="snum">03</span>音声入力を使ってみよう！</h3>
+    <p>スマートフォンやChatGPTの音声入力を使い、友人に話すように経験を話してみましょう。</p>
+  </article>
+
+  <article class="stuck-item">
+    <h3><span class="snum">04</span>ChatGPTにインタビューしてもらおう！</h3>
+    <p>下のプロンプトをコピーしてChatGPTに貼り、パーソナルシートの文章と一緒に送ると、答えやすい質問を1つずつ出してくれます。</p>
+    <div class="prompt-box">
+      <pre id="interview-prompt">私は電子書籍を作成するために、著者パーソナルシートに回答しようとしています。しかし、自分の経験や強み、価値観をうまく言語化できません。これからパーソナルシートを送るので、私が回答しやすいように、インタビュアーとしてサポートしてください。質問は一度に一つずつお願いします。難しい質問ではなく、具体的な出来事や日常の経験を思い出せるような、答えやすい質問にしてください。私の回答をもとに、最後にパーソナルシートの回答を整理してください。私が話していない経験や実績は、勝手に付け加えないでください。</pre>
+      <button class="copy-btn" type="button" onclick="copyPrompt(this)">プロンプトをコピーする</button><span class="copy-done" aria-live="polite"></span>
+    </div>
+  </article>
+
+  <article class="stuck-item">
+    <h3><span class="snum">05</span>仲間の力を借りよう！</h3>
+    <p>仲間と作業会を開いたり、お互いにインタビューし合ったりしてみましょう。自分では当たり前だと思っている経験に、仲間が価値を見つけてくれることもあります。</p>
+  </article>
+
+  <footer>
+    <p>著者パーソナルシート｜記入サポートガイド<br>AI電子書籍作成プログラム</p>
+  </footer>
+
+</div>
+
+<script>
+function copyPrompt(btn){
+  var text = document.getElementById('interview-prompt').innerText;
+  var done = btn.parentNode.querySelector('.copy-done');
+  function showDone(){
+    done.textContent = 'コピーしました';
+    setTimeout(function(){ done.textContent = ''; }, 3000);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showDone).catch(function(){ fallbackCopy(text); showDone(); });
+  } else {
+    fallbackCopy(text); showDone();
+  }
+}
+function fallbackCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
